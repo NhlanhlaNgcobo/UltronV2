@@ -1,0 +1,11 @@
+{
+  "_comment": "Paper session fed by real Binance Spot Testnet quotes (keys in Settings). Long-only, unleveraged.",
+  "market_type": "CRYPTO_SPOT", "trading_style": "INTRADAY", "provider": "BINANCE", "mode": "PAPER",
+  "connection_id": "binance-demo", "account_id": "spot", "account_currency": "USDT",
+  "initial_budget": "100.00", "target_net_profit": "100.00", "duration_hours": 72, "maximum_session_loss": "20.00",
+  "allowed_instruments": ["BTCUSDT"], "allowed_directions": ["LONG"],
+  "risk": {"max_risk_per_trade": "1.00", "slippage_allowance_bps": "2"},
+  "execution": {"max_holding_minutes": 240},
+  "schedule": {"market_timezone": "UTC", "entry_window_start": "00:05", "entry_window_end": "22:00", "daily_flatten_time": "23:30"},
+  "strategy_version": "btcusdt-baseline@1"
+}

@@ -1,0 +1,11 @@
+{
+  "_comment": "Deliberately blocked example (spec section 10): 10 USD at the default 1x cap cannot carry the broker minimum; preflight explains it and never raises allocation or leverage.",
+  "market_type": "FOREX", "trading_style": "SCALPING", "provider": "SIMULATED", "mode": "PAPER",
+  "connection_id": "paper", "account_id": "paper-fx-USD", "account_currency": "USD",
+  "initial_budget": "10.00", "target_net_profit": "100.00", "duration_hours": 72, "maximum_session_loss": "10.00",
+  "allowed_instruments": ["EURUSD"], "allowed_directions": ["LONG", "SHORT"], "maximum_effective_leverage": null,
+  "risk": {"max_risk_per_trade": "1.00", "slippage_allowance_bps": "1"},
+  "execution": {"max_holding_minutes": 15},
+  "schedule": {"market_timezone": "America/New_York", "entry_window_start": "03:00", "entry_window_end": "15:30", "daily_flatten_time": "16:45"},
+  "filters": {"max_spread_pips": "1.5"}, "strategy_version": "eurusd-baseline@1"
+}

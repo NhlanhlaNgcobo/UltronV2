@@ -1,0 +1,11 @@
+{
+  "_comment": "Example only - no secrets. Research simulation: unvalidated hypothesis on the simulator only. maximum_effective_leverage is an explicit paper/demo choice; null means 1x.",
+  "market_type": "FOREX", "trading_style": "SCALPING", "provider": "SIMULATED", "mode": "RESEARCH_SIMULATION",
+  "connection_id": "paper", "account_id": "paper-fx-USD", "account_currency": "USD",
+  "initial_budget": "100.00", "target_net_profit": "100.00", "duration_hours": 72, "maximum_session_loss": "50.00",
+  "allowed_instruments": ["EURUSD"], "allowed_directions": ["LONG", "SHORT"], "maximum_effective_leverage": "30",
+  "risk": {"max_risk_per_trade": "2.00", "slippage_allowance_bps": "0.5"},
+  "execution": {"max_holding_minutes": 15},
+  "schedule": {"market_timezone": "America/New_York", "entry_window_start": "03:00", "entry_window_end": "15:30", "daily_flatten_time": "16:45"},
+  "filters": {"max_spread_pips": "1.5"}, "strategy_version": "eurusd-baseline@1"
+}

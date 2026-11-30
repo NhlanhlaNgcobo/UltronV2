@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ultronv2"
+version = "0.1.0"
+description = "UltronV2 multi-market trading dashboard (crypto spot + forex). Paper and broker DEMO only; Live hard-disabled."
+requires-python = ">=3.12,<3.13"
+# Exact pins: verified installed together in .venv on 2026-11-27.
+dependencies = [
+    "fastapi==0.165.0",
+    "starlette==1.10.0",
+    "uvicorn==0.54.0",
+    "pydantic==2.14.4",
+    "pydantic-core==2.50.5",
+    "pydantic-settings==2.16.3",
+    "SQLAlchemy==2.1.9",
+    "cryptography==50.0.2",
+    "httpx==0.29.0",
+    "protobuf==7.36.2",
+    "tzdata==2026.6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "anyio==4.16.0",
+    "hypothesis==6.170.25",
+]
+# DEV-ONLY: protobuf code generation for the pinned spotware/openapi-proto-messages
+# release (product-owner approved). Never a runtime dependency; generated modules
+# are committed under backend/brokers/ctrader/proto/. grpcio-tools 1.85.4 requires
+# protobuf>=7.35.1,<8 (checked against its wheel metadata on 2026-11-27), compatible
+# with the runtime pin protobuf==7.36.2.
+dev-proto = [
+    "grpcio-tools==1.85.4",
+    "grpcio==1.85.4",
+]
+
+[tool.setuptools.packages.find]
+include = ["backend*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra --strict-markers"
+markers = [
+    "acceptance(n): spec section 19 acceptance test number n (T1-T26)",
+    "scenario(n): v1.3 section 10 acceptance scenario number n (S1-S17, numbered in listed order)",
+    "demo_sandbox: observed broker-DEMO test; runs only with ULTRON_DEMO_SANDBOX=1 and demo credentials (never in CI, never live)",
+    "demo_sandbox_orders: opt-in DEMO order-lifecycle check; also needs ULTRON_DEMO_SANDBOX_ORDERS=1 (DEMO only, never live)",
+    "network: requires network access (never run in CI; no live endpoints ever)",
+]
+filterwarnings = ["error::DeprecationWarning:backend.*"]
